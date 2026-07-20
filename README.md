@@ -39,19 +39,19 @@ Whether it's a star, a professional connection, or a coffee, every gesture helps
 
 ## 🗺️ Where this fits in the family
 
-`tf-mod-azuredevops-entitlements` is **organization-scoped** — unlike most of the suite, it takes **no `project_id`**. It assigns license levels; its `*_descriptors` outputs feed identity/membership modules.
+`terraform-azuredevops-entitlements` is **organization-scoped** — unlike most of the suite, it takes **no `project_id`**. It assigns license levels; its `*_descriptors` outputs feed identity/membership modules.
 
 ```mermaid
 flowchart TD
  subgraph ORG["Azure DevOps Organization (collection scope)"]
- ENT["tf-mod-azuredevops-entitlements<br/>(org-scoped · no project_id)"]
- AGENT["tf-mod-azuredevops-agent-pool"]
- EXT["tf-mod-azuredevops-extension"]
+ ENT["terraform-azuredevops-entitlements<br/>(org-scoped · no project_id)"]
+ AGENT["terraform-azuredevops-agent-pool"]
+ EXT["terraform-azuredevops-extension"]
  end
 
- PROJ["tf-mod-azuredevops-project<br/>(project_id)"]
- GROUP["tf-mod-azuredevops-group"]
- TEAM["tf-mod-azuredevops-team"]
+ PROJ["terraform-azuredevops-project<br/>(project_id)"]
+ GROUP["terraform-azuredevops-group"]
+ TEAM["terraform-azuredevops-team"]
 
  ENT -. "descriptors".-> GROUP
  ENT -. "license levels".-> TEAM
@@ -70,7 +70,7 @@ This is an **aggregation** module — there is **no primary `this` resource**. T
 
 ```mermaid
 flowchart LR
- subgraph M["tf-mod-azuredevops-entitlements (aggregation · no this)"]
+ subgraph M["terraform-azuredevops-entitlements (aggregation · no this)"]
  U["azuredevops_user_entitlement.user<br/>for_each var.users"]
  G["azuredevops_group_entitlement.group<br/>for_each var.groups"]
  S["azuredevops_service_principal_entitlement.service_principal<br/>for_each var.service_principals"]
@@ -127,7 +127,7 @@ The module declares the provider **requirement** only — it configures **no** `
 ## 📁 Module Structure
 
 ```
-tf-mod-azuredevops-entitlements/
+terraform-azuredevops-entitlements/
 ├── providers.tf # Terraform >= 1.12, azuredevops >= 1.0,< 2.0 — no provider{} block
 ├── variables.tf # users / groups / service_principals maps (deeply typed, validated)
 ├── main.tf # three named for_each collections — no `this`
@@ -142,7 +142,7 @@ tf-mod-azuredevops-entitlements/
 
 ```hcl
 module "entitlements" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-entitlements?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-entitlements?ref=v1.0.0"
 
   users = {
     casey = {
@@ -190,7 +190,7 @@ module "entitlements" {
 
 ```hcl
 module "entitlements" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-entitlements?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-entitlements?ref=v1.0.0"
 
   users = {
     casey = { principal_name = "casey.wood@financialpartners.com" }
@@ -332,7 +332,7 @@ groups = {
 
 ```hcl
 module "entitlements" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-entitlements?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-entitlements?ref=v1.0.0"
 
   users = {
     casey = { principal_name = "casey.wood@financialpartners.com", account_license_type = "express" }
@@ -354,7 +354,7 @@ module "entitlements" {
 
 ```hcl
 module "entitlements" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-entitlements?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-entitlements?ref=v1.0.0"
 
   users = {
     casey = { principal_name = "casey.wood@financialpartners.com", account_license_type = "express" }
@@ -363,7 +363,7 @@ module "entitlements" {
 
 # Downstream identity module consumes the graph descriptor emitted here.
 module "group" {
-  source  = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-group?ref=v1.0.0"
+  source  = "git::https://github.com/microsoftexpert/terraform-azuredevops-group?ref=v1.0.0"
   members = [module.entitlements.user_descriptors["casey"]]
 }
 ```
@@ -392,7 +392,7 @@ locals {
 }
 
 module "entitlements" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-entitlements?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-entitlements?ref=v1.0.0"
 
   users = {
     for k, upn in local.basic_users : k => {
@@ -417,7 +417,7 @@ module "entitlements" {
 
 # Wire the platform team off the emitted descriptors + license maps.
 module "team" {
-  source             = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-team?ref=v1.0.0"
+  source             = "git::https://github.com/microsoftexpert/terraform-azuredevops-team?ref=v1.0.0"
   project_id         = module.project.project_id
   member_descriptors = values(module.entitlements.user_descriptors)
 }
@@ -542,7 +542,7 @@ variable "service_principals" {
 ## 🚀 Runbook
 
 ```powershell
-cd C:\GitHubCode\newazuredevopsmodules\tf-mod-azuredevops-entitlements
+cd C:\GitHubCode\newazuredevopsmodules\terraform-azuredevops-entitlements
 terraform init -backend=false
 terraform validate
 terraform fmt -check

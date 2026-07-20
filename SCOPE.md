@@ -1,4 +1,4 @@
-# SCOPE — `tf-mod-azuredevops-entitlements`
+# SCOPE — `terraform-azuredevops-entitlements`
 
 > **Module type:** `aggregation`  ·  **Provider:** `microsoft/azuredevops` (`>= 1.0, < 2.0`)  ·  **Scope:** organization-scoped
 
